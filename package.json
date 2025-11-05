@@ -1,0 +1,37 @@
+{
+  "name": "smart-mess-system",
+  "version": "1.0.0",
+  "description": "AI-driven mess feedback and menu optimization system",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:student\" \"npm run dev:admin\"",
+    "dev:student": "cd frontend/student-app && npm run dev",
+    "dev:admin": "cd frontend/admin-dashboard && npm run dev",
+    "build": "npm run build:student && npm run build:admin",
+    "build:student": "cd frontend/student-app && npm run build",
+    "build:admin": "cd frontend/admin-dashboard && npm run build",
+    "test": "npm run test:student && npm run test:admin",
+    "test:student": "cd frontend/student-app && npm test",
+    "test:admin": "cd frontend/admin-dashboard && npm test",
+    "lint": "eslint frontend/*/src --ext .js,.jsx,.ts,.tsx",
+    "format": "prettier --write frontend/*/src/**/*.{js,jsx,ts,tsx,css,md}"
+  },
+  "keywords": [
+    "mess-management",
+    "feedback-system",
+    "menu-optimization",
+    "ai",
+    "nutrition"
+  ],
+  "author": "Smart Mess Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "eslint": "^8.52.0",
+    "prettier": "^3.0.3"
+  },
+  "workspaces": [
+    "frontend/student-app",
+    "frontend/admin-dashboard"
+  ]
+}
